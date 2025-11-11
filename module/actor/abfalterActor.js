@@ -491,6 +491,12 @@ export default class abfalterActor extends Actor {
 
         system.aamField.final += system.aamField.bonus || 0;
 
+        let classes = [];
+
+        for (let item of this.items)
+            if (item.type === "class")
+                classes.push(item);
+
         for (let [key, stat] of Object.entries(system.stats)) {
             if (30 < stat.final) {
                 stat.final = 30;
@@ -656,6 +662,14 @@ export default class abfalterActor extends Actor {
 
         //Lifepoint Calculation
         system.lifepoints.base = Math.floor(25 + 10 * system.stats.Constitution.final + system.stats.Constitution.mod - Math.ceil((system.stats.Constitution.final - 1) / system.stats.Constitution.final) * 5);
+        let lpMultCost = Infinity;
+        for (let c of classes) {
+            if (c.system.dpCost.other.lpMult && c.system.dpCost.other.lpMult < lpMultCost)
+                lpMultCost = c.system.dpCost.other.lpMult;
+        }
+        if (lpMultCost === Infinity) lpMultCost = 0;
+        debugger;
+        system.lifepoints.multiple = Math.floor(system.lifepoints.multipledp / (lpMultCost < 1 ? 1 : lpMultCost));
         if (system.toggles.dmgRes == false) {
             system.lp.max = Math.floor(system.lifepoints.base + system.lifepoints.spec + system.lifepoints.temp + system.lifepoints.bonus + Math.ceil(system.lifepoints.multiple * system.stats.Constitution.final));
         } else {
@@ -886,6 +900,27 @@ export default class abfalterActor extends Actor {
                 system.unifiedKi.max = Math.floor(system.kiPool.agi.poolTot + system.kiPool.con.poolTot + system.kiPool.dex.poolTot + system.kiPool.str.poolTot + system.kiPool.pow.poolTot + system.kiPool.wp.poolTot + system.kiPool.unifiedBonus);
             }
         }
+
+        //Combat Values base
+        let attackCost = Infinity;
+        let blockCost = Infinity;
+        let dodgeCost = Infinity;
+
+        for (let cls of classes) {
+            if (cls.system.dpCost.primary.attack && cls.system.dpCost.primary.attack < attackCost)
+                attackCost = cls.system.dpCost.primary.attack;
+            if (cls.system.dpCost.primary.block && cls.system.dpCost.primary.block < blockCost)
+                blockCost = cls.system.dpCost.primary.block;
+            if (cls.system.dpCost.primary.dodge && cls.system.dpCost.primary.dodge < dodgeCost)
+                dodgeCost = cls.system.dpCost.primary.dodge;
+        }
+        if (attackCost === Infinity) attackCost = 0;
+        if (blockCost === Infinity) blockCost = 0;
+        if (dodgeCost === Infinity) dodgeCost = 0;
+
+        system.combatValues.attack.base = Math.floor(system.combatValues.attack.dp / (attackCost || 1));
+        system.combatValues.block.base = Math.floor(system.combatValues.block.dp / (blockCost || 1));
+        system.combatValues.dodge.base = Math.floor(system.combatValues.dodge.dp / (dodgeCost || 1));
 
         //atk, blk, dodge
         system.combatValues.attack.final = Math.floor(system.combatValues.attack.base + system.combatValues.attack.special + system.combatValues.attack.temp + system.combatValues.attack.bonus + system.stats.Dexterity.mod + system.aamField.final);
@@ -1726,7 +1761,12 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.athletics.piloting.classBonus = classBonuses.pilot;
         system.secondaryFields.athletics.ride.classBonus = classBonuses.ride;
         system.secondaryFields.athletics.swim.classBonus = classBonuses.swim;
-        
+
+        let athleticsCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.athletics && c.system.dpCost.fields.athletics < athleticsCost)
+                athleticsCost = c.system.dpCost.fields.athletics;
+        if (athleticsCost === Infinity) athleticsCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.athletics)) {
             sec.parentField = system.secondaryFields.category.athletics;
             switch (sec.modifier) {
@@ -1740,6 +1780,11 @@ export default class abfalterActor extends Actor {
                     sec.modValue = stats.Dexterity.mod;
                     break;                
             }
+            sec.base = sec.dp / (athleticsCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final - system.armor.wearArmor.totalNatPen);
@@ -1753,6 +1798,12 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.social.streetwise.classBonus = classBonuses.street;
         system.secondaryFields.social.style.classBonus = classBonuses.style;
         system.secondaryFields.social.trading.classBonus = classBonuses.trading;
+
+        let socialCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.social && c.system.dpCost.fields.social < socialCost)
+                socialCost = c.system.dpCost.fields.social;
+        if (socialCost === Infinity) socialCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.social)) {
             sec.parentField = system.secondaryFields.category.social;
             switch (sec.modifier) {
@@ -1768,6 +1819,11 @@ export default class abfalterActor extends Actor {
             }
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
+            sec.base = sec.dp / (socialCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final);
         };
 
@@ -1775,6 +1831,11 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.perceptive.notice.classBonus = classBonuses.notice;
         system.secondaryFields.perceptive.search.classBonus = classBonuses.search;
         system.secondaryFields.perceptive.track.classBonus = classBonuses.track;
+        let perceptiveCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.perceptive && c.system.dpCost.fields.perceptive < perceptiveCost)
+                perceptiveCost = c.system.dpCost.fields.perceptive;
+        if (perceptiveCost === Infinity) perceptiveCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.perceptive)) {
             if (key === 'kidetection') continue;
 
@@ -1786,6 +1847,11 @@ export default class abfalterActor extends Actor {
             }
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
+            sec.base = sec.dp / (perceptiveCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final);
         };
         //Ki Detection
@@ -1816,6 +1882,11 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.intellectual.science.classBonus = classBonuses.science;
         system.secondaryFields.intellectual.tactics.classBonus = classBonuses.tactic;
         system.secondaryFields.intellectual.technomagic.classBonus = classBonuses.techmagic;
+        let intellectualCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.intellectual && c.system.dpCost.fields.intellectual < intellectualCost)
+                intellectualCost = c.system.dpCost.fields.intellectual;
+        if (intellectualCost === Infinity) intellectualCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.intellectual)) {
             sec.parentField = system.secondaryFields.category.intellectual;
             switch (sec.modifier) {
@@ -1828,6 +1899,11 @@ export default class abfalterActor extends Actor {
             }
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
+            sec.base = sec.dp / (intellectualCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final);
         };
 
@@ -1835,6 +1911,11 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.vigor.composure.classBonus = classBonuses.comp;
         system.secondaryFields.vigor.featsofstr.classBonus = classBonuses.fos;
         system.secondaryFields.vigor.withstpain.classBonus = classBonuses.wstp;
+        let vigorCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.vigor && c.system.dpCost.fields.vigor < vigorCost)
+                vigorCost = c.system.dpCost.fields.vigor;
+        if (vigorCost === Infinity) vigorCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.vigor)) {
             sec.parentField = system.secondaryFields.category.vigor;
             switch (sec.modifier) {
@@ -1847,6 +1928,11 @@ export default class abfalterActor extends Actor {
             }
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
+            sec.base = sec.dp / (vigorCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final - (sec.armorPen ? system.armor.wearArmor.totalNatPen : 0));
         };
 
@@ -1858,6 +1944,11 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.subterfuge.stealth.classBonus = classBonuses.stealth;
         system.secondaryFields.subterfuge.theft.classBonus = classBonuses.theft;
         system.secondaryFields.subterfuge.traplore.classBonus = classBonuses.trapl;
+        let subterfugeCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.subterfuge && c.system.dpCost.fields.subterfuge < subterfugeCost)
+                subterfugeCost = c.system.dpCost.fields.subterfuge;
+        if (subterfugeCost === Infinity) subterfugeCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.subterfuge)) {
             if (key === 'kiconceal') continue;
 
@@ -1878,6 +1969,11 @@ export default class abfalterActor extends Actor {
             }
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
+            sec.base = sec.dp / (subterfugeCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final - (sec.armorPen ? system.armor.wearArmor.totalNatPen : 0));
         };
         //Ki Concealment
@@ -1907,6 +2003,11 @@ export default class abfalterActor extends Actor {
         system.secondaryFields.creative.ritualcalig.classBonus = classBonuses.ritcal;
         system.secondaryFields.creative.slofhand.classBonus = classBonuses.soh;
         system.secondaryFields.creative.tailoring.classBonus = classBonuses.tailoring;
+        let creativeCost = Infinity;
+        for (let c of classes)
+            if (c.system.dpCost.fields.creative && c.system.dpCost.fields.creative < creativeCost)
+                creativeCost = c.system.dpCost.fields.creative;
+        if (creativeCost === Infinity) creativeCost = 0;
         for (let [key, sec] of Object.entries(system.secondaryFields.creative)) {
             sec.parentField = system.secondaryFields.category.creative;
             switch (sec.modifier) {
@@ -1925,6 +2026,11 @@ export default class abfalterActor extends Actor {
             }
             sec.natTotal = Math.floor(sec.modValue + sec.natural + Math.ceil(sec.nat * sec.modValue));
             sec.natTotal = sec.natTotal < 100 ? sec.natTotal : 100;
+            sec.base = sec.dp / (creativeCost || 1);
+            if (sec.temp === -30 && sec.dp > 0)
+                sec.temp = 0;
+            else if (sec.dp === 0)
+                sec.temp = -30;
             sec.final = Math.floor(sec.base + sec.spec + sec.temp + sec.classBonus + sec.natTotal + sec.bonus + system.aamField.final - (sec.armorPen ? system.armor.wearArmor.totalNatPen : 0));
         };
 

@@ -445,6 +445,7 @@ class actorDataModel extends foundry.abstract.DataModel {
             lifepoints: new foundry.data.fields.SchemaField({
                 status: makeBoolField(),
                 multiple: makeIntField(),
+                multipledp: makeIntField(),
                 spec: makeIntField(),
                 temp: makeIntField(),
                 actual: makeIntField(),
@@ -1912,7 +1913,8 @@ function combatValues() {
         special: makeIntField(),
         temp: makeIntField(),
         status: makeBoolField(),
-        bonus: makeIntField()
+        bonus: makeIntField(),
+        dp: makeIntField(),
     })
 }
 
@@ -1936,7 +1938,8 @@ function secondaryAbilities(label, mod, type, armor) {
         type: makeStringField(type),
         armorPen: makeBoolField(armor),
         fav: makeBoolField(),
-        status: makeBoolField()
+        status: makeBoolField(),
+        dp: makeIntField(0)
     })
 }
 

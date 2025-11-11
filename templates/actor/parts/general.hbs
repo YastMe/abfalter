@@ -515,8 +515,10 @@
                                     name="system.lifepoints.hpDmgRes" value="{{system.lifepoints.hpDmgRes}}" readonly />
                             </label>
                             {{else}}
+                            <label> <span> {{localize "abfalter.lpMultdp"}} </span> <input type="number"
+                                    name="system.lifepoints.multipledp" value="{{system.lifepoints.multipledp}}"/> </label>
                             <label> <span> {{localize "abfalter.mult"}} </span> <input type="number"
-                                    name="system.lifepoints.multiple" value="{{system.lifepoints.multiple}}" /> </label>
+                                    name="system.lifepoints.multiple" value="{{system.lifepoints.multiple}}" readonly/> </label>
                             {{/if}}
                             <label> <span> {{localize "abfalter.class"}} </span> <input type="number"
                                     name="system.lifepoints.class" value="{{system.lifepoints.class}}" readonly />
@@ -598,9 +600,12 @@
                     </legend>
                     {{#if system.combatValues.attack.status}}
                     <div>
-                        <label> <span> {{localize "abfalter.base"}} </span> <input type="number"
-                                name="system.combatValues.attack.base" value="{{system.combatValues.attack.base}}" />
+                        <label> <span> {{localize "abfalter.dp"}} </span> <input type="number"
+                                name="system.combatValues.attack.dp" value="{{system.combatValues.attack.dp}}" />
                         </label>
+                        <label> <span> {{localize "abfalter.base"}} </span> <input type="number"
+                                name="system.combatValues.attack.base" value="{{system.combatValues.attack.base}}"
+                                readonly /> </label>
                         <label> <span> {{localize "abfalter.class"}} </span> <input type="number"
                                 name="system.combatValues.attack.class" value="{{system.combatValues.attack.class}}"
                                 readonly /> </label>
@@ -635,9 +640,12 @@
                     </legend>
                     {{#if system.combatValues.block.status}}
                     <div>
-                        <label> <span> {{localize "abfalter.base"}} </span> <input type="number"
-                                name="system.combatValues.block.base" value="{{system.combatValues.block.base}}" />
+                        <label> <span> {{localize "abfalter.dp"}} </span> <input type="number"
+                                name="system.combatValues.block.dp" value="{{system.combatValues.block.dp}}" />
                         </label>
+                        <label> <span> {{localize "abfalter.base"}} </span> <input type="number"
+                                name="system.combatValues.block.base" value="{{system.combatValues.block.base}}"
+                                readonly /> </label>
                         <label> <span> {{localize "abfalter.class"}} </span> <input type="number"
                                 name="system.combatValues.block.class" value="{{system.combatValues.block.class}}"
                                 readonly /> </label>
@@ -672,9 +680,12 @@
                     </legend>
                     {{#if system.combatValues.dodge.status}}
                     <div>
-                        <label> <span> {{localize "abfalter.base"}} </span> <input type="number"
-                                name="system.combatValues.dodge.base" value="{{system.combatValues.dodge.base}}" />
+                        <label> <span> {{localize "abfalter.dp"}} </span> <input type="number"
+                                name="system.combatValues.dodge.dp" value="{{system.combatValues.dodge.dp}}" />
                         </label>
+                        <label> <span> {{localize "abfalter.base"}} </span> <input type="number"
+                                name="system.combatValues.dodge.base" value="{{system.combatValues.dodge.base}}"
+                                readonly /> </label>
                         <label> <span> {{localize "abfalter.class"}} </span> <input type="number"
                                 name="system.combatValues.dodge.class" value="{{system.combatValues.dodge.class}}"
                                 readonly /> </label>
@@ -813,6 +824,7 @@
                         <span> {{localize "abfalter.athletics"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -831,11 +843,12 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.athletics.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.athletics.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.athletics.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.athletics.{{key}}.classBonus"
                         value="{{sec.classBonus}}" readonly />
-                    <input type="number" name="system.secondaryFields.athletics.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.athletics.{{key}}.base" value="{{sec.base}}" readonly/>
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
                         data-label="system.secondaryFields.athletics.{{key}}.status" data-ability="{{sec.status}}">
@@ -864,6 +877,7 @@
                         <span> {{localize "abfalter.social"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -882,11 +896,12 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.social.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.social.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.social.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.social.{{key}}.classBonus"
                         value="{{sec.classBonus}}" readonly />
-                    <input type="number" name="system.secondaryFields.social.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.social.{{key}}.base" value="{{sec.base}}" readonly/>
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
                         data-label="system.secondaryFields.social.{{key}}.status" data-ability="{{sec.status}}"><i
@@ -914,6 +929,7 @@
                         <span> {{localize "abfalter.perceptive"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -933,6 +949,7 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.perceptive.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.perceptive.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.perceptive.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.perceptive.{{key}}.classBonus"
@@ -941,7 +958,7 @@
                     <input type="number" name="system.secondaryFields.perceptive.{{key}}.base" value="{{sec.base}}"
                         readonly />
                     {{else}}
-                    <input type="number" name="system.secondaryFields.perceptive.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.perceptive.{{key}}.base" value="{{sec.base}}" readonly/>
                     {{/ifEquals}}
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
@@ -970,6 +987,7 @@
                         <span> {{localize "abfalter.intellectual"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -988,11 +1006,12 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.intellectual.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.intellectual.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.intellectual.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.intellectual.{{key}}.classBonus"
                         value="{{sec.classBonus}}" readonly />
-                    <input type="number" name="system.secondaryFields.intellectual.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.intellectual.{{key}}.base" value="{{sec.base}}" readonly />
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
                         data-label="system.secondaryFields.intellectual.{{key}}.status" data-ability="{{sec.status}}"><i
@@ -1020,6 +1039,7 @@
                         <span> {{localize "abfalter.vigor"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -1038,11 +1058,12 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.vigor.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.vigor.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.vigor.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.vigor.{{key}}.classBonus"
                         value="{{sec.classBonus}}" readonly />
-                    <input type="number" name="system.secondaryFields.vigor.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.vigor.{{key}}.base" value="{{sec.base}}" readonly />
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
                         data-label="system.secondaryFields.vigor.{{key}}.status" data-ability="{{sec.status}}"><i
@@ -1070,6 +1091,7 @@
                         <span> {{localize "abfalter.subterfuge"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -1089,6 +1111,7 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.subterfuge.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.subterfuge.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.subterfuge.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.subterfuge.{{key}}.classBonus"
@@ -1097,7 +1120,7 @@
                     <input type="number" name="system.secondaryFields.subterfuge.{{key}}.base" value="{{sec.base}}"
                         readonly />
                     {{else}}
-                    <input type="number" name="system.secondaryFields.subterfuge.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.subterfuge.{{key}}.base" value="{{sec.base}}" readonly/>
                     {{/ifEquals}}
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
@@ -1126,6 +1149,7 @@
                         <span> {{localize "abfalter.creative"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.class"}} </span>
@@ -1144,11 +1168,12 @@
                             sec.label)}} </span>
                         <span> {{sec.final}} </span>
                     </button>
+                    <input type="number" name="system.secondaryFields.creative.{{key}}.dp" value="{{sec.dp}}" />
                     <input type="number" name="system.secondaryFields.creative.{{key}}.temp" value="{{sec.temp}}" />
                     <input type="number" name="system.secondaryFields.creative.{{key}}.spec" value="{{sec.spec}}" />
                     <input type="number" name="system.secondaryFields.creative.{{key}}.classBonus"
                         value="{{sec.classBonus}}" readonly />
-                    <input type="number" name="system.secondaryFields.creative.{{key}}.base" value="{{sec.base}}" />
+                    <input type="number" name="system.secondaryFields.creative.{{key}}.base" value="{{sec.base}}" readonly />
                     <span class="{{sec.type}}"> {{localize (concat "abfalter." sec.modifier)}} </span>
                     <a class="{{#if sec.status}}showOpacity{{/if}}" data-action="toggleValue"
                         data-label="system.secondaryFields.creative.{{key}}.status" data-ability="{{sec.status}}"><i
@@ -1176,6 +1201,7 @@
                         <span> {{localize "abfalter.custom"}} </span>
                         <span> {{localize "abfalter.final"}} </span>
                     </div>
+                    <span> {{localize "abfalter.dp"}} </span>
                     <span> {{localize "abfalter.temp"}} </span>
                     <span> {{localize "abfalter.spec"}} </span>
                     <span> {{localize "abfalter.extra"}} </span>
@@ -1194,6 +1220,8 @@
                         <div class="secondaryEdit">
                             <input class="item-name inline-edit" data-field="name" type="text"
                                 value="{{secondary.name}}" placeholder="{{localize " abfalter.nameItem"}}" />
+                            <input class="inline-edit" data-field="system.dp" type="number"
+                                value="{{secondary.system.dp}}" />
                             <input class="inline-edit" data-field="system.temp" type="number"
                                 value="{{secondary.system.temp}}" />
                             <input class="inline-edit" data-field="system.spec" type="number"
